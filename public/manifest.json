@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "test_app",
+  "name": "Test app for Kaspersky Company",
   "icons": [
     {
       "src": "favicon.ico",

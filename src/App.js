@@ -1,24 +1,27 @@
-import logo from './logo.svg';
+import {NavLink, Routes, Route, BrowserRouter} from 'react-router-dom'
+import Welcome from './pages/Welcome'
+import Groups from './pages/Groups'
+import Users from './pages/Users'
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+        <nav className = 'navbar'>
+            <div className = 'nav-container'>
+                <NavLink className = 'nav-link' to = '/'> Main </NavLink>
+                <NavLink className = 'nav-link' to = '/groups'> Groups </NavLink>
+                <NavLink className = 'nav-link' to = '/users'>Users</NavLink>
+            </div>
+        </nav>
+        <main className="groups-page">
+            <Routes>
+                <Route path = '/' element = {<Welcome />} />
+                <Route path = '/groups' element = {<Groups />} />
+                <Route path = '/users' element = {<Users />} />
+            </Routes>
+        </main>
+    </BrowserRouter>
   );
 }
 

@@ -1,0 +1,35 @@
+{
+  "users": [
+    {
+      "name": "Atest",
+      "email": "test@mail.ru",
+      "phone": "88001",
+      "group": "",
+      "id": 1
+    },
+    {
+      "name": "egor23123",
+      "email": "egor@mail.ru",
+      "phone": "8800553535",
+      "group": "Management",
+      "id": 21
+    }
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "name": "Management",
+      "description": "Company leadership and management team"
+    },
+    {
+      "id": 2,
+      "name": "Accounting",
+      "description": "Financial department"
+    },
+    {
+      "id": 3,
+      "name": "HR",
+      "description": "Human resources department"
+    }
+  ]
+}
