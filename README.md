@@ -1,70 +1,27 @@
-# Getting Started with Create React App
+# Тестовое задание на позицию Javascript-разработчика.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Запуск проекта:
+1. Загрузка проекта с GitHub
+2. Установка всех зависимостей через npm install
+3. Запуск всего проекта с помощью npm run task
 
-## Available Scripts
+## Реализованные страницы:
+- Страница приветствия (логика отсутствует)
+- Страница групп (выводится таблица с созданными группами)
+- Страница пользователей со всей запрашиваемой логикой (создание, удаление, поиск по имени, сортировка по всем возможным параметрам)
 
-In the project directory, you can run:
+Для удобства есть header для перемещения между страницами. В репозитории предоставлен тестовый json файл с данными.
 
-### `npm start`
+С точки зрения логики проект разделен на компоненты страниц (pages/Users, pages/Groups, pages/Welcome) и модуль взаимодействия с сервером (services/Api).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Наибольший интерес связан с реализацией pages/Users. При первом рендеринге выгружается список пользователей и список групп (для дальнейшего создания пользователей). При создании/удалении также отправляется запрос на получение обновленного списка пользователей, данные обновляются динамически, без перезагрузки страницы. Для оптимизации сортировки и поиска по имени используется:
+1. useMemo – для кэширования результата и избежания лишних пересчетов
+2. useDeferredValue – для отложенного перерасчета
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Хук useDeferredValue выбран по следующим причинам: перерасчет выполняется в последнюю очередь (инпуты не зависают), устаревшие перерасчеты автоматически отменяются. Несмотря на дополнительный рендеринг, вызываемый этим методом, его использование оправданно, так как логика, выполняемая при каждом рендеринге, небольшая и не приводит к зависаниям.
 
-### `npm test`
+Страница групп полностью сгенерирована с помощью LLM. Какая-либо сложная логика в ней отсутствует (за исключением отправки запроса на получение списка групп). LLM без проблем справляется с версткой и написанием простой логики.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Страница пользователей разработана мной, за исключением стилей таблицы, взятой из страницы групп для сохранения единообразия. Внизу, под таблицей, реализована панель для всех основных операций. Стили кнопок и инпутов приведены к единому стилю сайта. Логика на данной странице сложнее, необходимо следить за тем, чтобы не перенагружать компонент. По моему мнению, LLM способна реализовать такую логику, но при дальнейшем масштабировании приложения и создании новых компонентов ею будут приниматься неверные решения, приводящие к багам и зависаниям приложения.
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+LLM, по моему мнению, идеально подходит для написания любой вёрстки, логики запросов к API по готовой документации и создания простых компонентов. Однако проблемы могут возникать при масштабировании приложения, когда усложняется логика, растёт количество компонентов и т.д.
